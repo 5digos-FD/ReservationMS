@@ -216,4 +216,12 @@ app.UseCors("AllowAll");
 
 app.MapControllers();
 
+// Aplica migraciones al iniciar la app
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    context.Database.Migrate();
+}
+
+
 app.Run();
